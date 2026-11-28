@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/images/icon-256.png" alt="Icon" width="128"></p>
+
 # SwitchBot Curtain Track 4 (Bluetooth) for Home Assistant
 
 [![Validate](https://github.com/3NJ0YER/ha-switchbot-curtain-track4/actions/workflows/validate.yml/badge.svg)](https://github.com/3NJ0YER/ha-switchbot-curtain-track4/actions/workflows/validate.yml)
