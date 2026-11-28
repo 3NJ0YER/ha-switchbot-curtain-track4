@@ -48,7 +48,7 @@ jobs:
           import json, pathlib, homeassistant.components as c
           base = pathlib.Path(c.__file__).parent
           for name in ("usb", "bluetooth", "bluetooth_adapters"):
-              print("\n".join(json.loads((base / name / "manifest.json").read_text())["requirements"]))
+              print("\n".join(json.loads((base / name / "manifest.json").read_text()).get("requirements", [])))
           PY
           pip install -r ha_component_requirements.txt
       - name: Run tests
