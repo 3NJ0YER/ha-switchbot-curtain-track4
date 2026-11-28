@@ -20,6 +20,8 @@ jobs:
 
   hacs:
     name: HACS validation
+    # The HACS action only validates public repositories.
+    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     steps:
       - uses: hacs/action@main
@@ -40,5 +42,14 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements_test.txt
+          # Requirements of the HA components the integration depends on,
+          # in the versions pinned by the installed Home Assistant.
+          python - <<'PY' > ha_component_requirements.txt
+          import json, pathlib, homeassistant.components as c
+          base = pathlib.Path(c.__file__).parent
+          for name in ("usb", "bluetooth", "bluetooth_adapters"):
+              print("\n".join(json.loads((base / name / "manifest.json").read_text())["requirements"]))
+          PY
+          pip install -r ha_component_requirements.txt
       - name: Run tests
         run: pytest -q
