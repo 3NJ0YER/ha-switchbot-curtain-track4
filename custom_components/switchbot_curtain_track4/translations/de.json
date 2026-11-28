@@ -1,0 +1,91 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "description": "Wähle den Curtain Track 4, der eingerichtet werden soll.",
+        "data": {
+          "address": "Gerät"
+        }
+      },
+      "encryption_key": {
+        "title": "Schlüssel",
+        "description": "{name} nimmt nur verschlüsselte Bluetooth-Befehle an. Wie möchtest du den Schlüssel angeben?",
+        "menu_options": {
+          "account": "Mit meinem SwitchBot-Konto abrufen",
+          "manual": "Schlüssel-ID und Schlüssel selbst eingeben"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Neuer Schlüssel nötig",
+        "description": "Der Vorhang {name} hat den gespeicherten Schlüssel abgelehnt. Wie möchtest du einen neuen angeben?",
+        "menu_options": {
+          "account": "Mit meinem SwitchBot-Konto abrufen",
+          "manual": "Schlüssel-ID und Schlüssel selbst eingeben"
+        }
+      },
+      "account": {
+        "title": "SwitchBot-Konto",
+        "description": "Die Zugangsdaten werden nur einmal benutzt, um den Schlüssel für {name} zu laden. Das Passwort wird nicht gespeichert. Der Vorhang muss in der SwitchBot-App diesem Konto hinzugefügt sein.",
+        "data": {
+          "username": "E-Mail",
+          "password": "Passwort"
+        }
+      },
+      "manual": {
+        "title": "Schlüssel eingeben",
+        "description": "Gib die Schlüssel-ID (2 Hex-Zeichen) und den Schlüssel (32 Hex-Zeichen) für {name} ein.",
+        "data": {
+          "key_id": "Schlüssel-ID",
+          "encryption_key": "Schlüssel"
+        }
+      }
+    },
+    "error": {
+      "auth_failed": "Anmeldung beim SwitchBot-Konto fehlgeschlagen. Bitte E-Mail und Passwort prüfen.",
+      "account_cannot_connect": "Die SwitchBot-Cloud ist nicht erreichbar.",
+      "key_not_found": "Das SwitchBot-Konto liefert keinen Schlüssel für diesen Vorhang. Ist er diesem Konto hinzugefügt?",
+      "invalid_key_id": "Die Schlüssel-ID muss genau 2 Hex-Zeichen lang sein.",
+      "invalid_key_format": "Der Schlüssel muss genau 32 Hex-Zeichen lang sein.",
+      "device_not_reachable": "Der Vorhang ist per Bluetooth nicht erreichbar. Bitte näher an einen Adapter oder Bluetooth-Proxy bringen und erneut versuchen.",
+      "key_rejected": "Der Vorhang hat diesen Schlüssel abgelehnt.",
+      "unknown": "Unerwarteter Fehler, siehe Protokoll."
+    },
+    "abort": {
+      "already_configured": "Dieser Vorhang ist bereits eingerichtet.",
+      "no_devices_found": "Kein Curtain Track 4 per Bluetooth gefunden.",
+      "not_supported": "Dieses SwitchBot-Gerät ist kein Curtain Track 4.",
+      "reauth_successful": "Der neue Schlüssel funktioniert.",
+      "reconfigure_successful": "Der neue Schlüssel funktioniert."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Vorhang-Optionen",
+        "data": {
+          "reverse_direction": "Laufrichtung umkehren",
+          "end_tolerance": "Endlagen-Toleranz"
+        },
+        "data_description": {
+          "reverse_direction": "Einschalten, wenn Home Assistant offen und geschlossen vertauscht anzeigt.",
+          "end_tolerance": "Der Vorhang gilt als geschlossen, wenn er höchstens so weit von der Endlage \"zu\" entfernt ist."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "device_not_found": {
+      "message": "Vorhang {address} wurde per Bluetooth noch nicht gefunden."
+    },
+    "invalid_key_stored": {
+      "message": "Der gespeicherte Schlüssel ist ungültig."
+    },
+    "command_failed": {
+      "message": "Befehl an den Vorhang fehlgeschlagen: {error}"
+    },
+    "command_not_confirmed": {
+      "message": "Der Vorhang hat den Befehl nicht bestätigt."
+    }
+  }
+}

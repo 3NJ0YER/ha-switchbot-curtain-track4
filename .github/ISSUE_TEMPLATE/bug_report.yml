@@ -1,0 +1,51 @@
+name: Bug report / Fehlerbericht
+description: Something does not work / Etwas funktioniert nicht
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do **not** post your encryption key, key ID, SwitchBot password or full MAC address.
+        Bitte **keinen** Schlüssel, keine Schlüssel-ID, kein SwitchBot-Passwort und keine vollständige MAC-Adresse posten.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened? / Was ist passiert?
+    validations:
+      required: true
+  - type: input
+    id: ha_version
+    attributes:
+      label: Home Assistant version
+      placeholder: "2026.11.3"
+    validations:
+      required: true
+  - type: input
+    id: integration_version
+    attributes:
+      label: Integration version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Curtain Track 4 firmware (SwitchBot app)
+  - type: dropdown
+    id: bluetooth
+    attributes:
+      label: Bluetooth connection
+      options:
+        - ESPHome Bluetooth proxy
+        - Local Bluetooth adapter
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Debug log / Debug-Protokoll
+      description: |
+        Enable debug logging for the integration, reproduce, then paste the relevant lines (remove MAC addresses).
+        Debug-Protokoll für die Integration einschalten, Fehler nachstellen, passende Zeilen einfügen (MAC-Adressen entfernen).
+      render: text

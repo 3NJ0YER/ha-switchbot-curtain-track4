@@ -1,0 +1,91 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "description": "Select the Curtain Track 4 to set up.",
+        "data": {
+          "address": "Device"
+        }
+      },
+      "encryption_key": {
+        "title": "Encryption key",
+        "description": "{name} only accepts encrypted Bluetooth commands. How do you want to provide the encryption key?",
+        "menu_options": {
+          "account": "Retrieve it with my SwitchBot account",
+          "manual": "Enter key ID and key manually"
+        }
+      },
+      "reauth_confirm": {
+        "title": "New encryption key needed",
+        "description": "The curtain {name} rejected the stored encryption key. How do you want to provide a new one?",
+        "menu_options": {
+          "account": "Retrieve it with my SwitchBot account",
+          "manual": "Enter key ID and key manually"
+        }
+      },
+      "account": {
+        "title": "SwitchBot account",
+        "description": "Your credentials are only used once to download the key for {name}. The password is not stored. The curtain must be added to this account in the SwitchBot app.",
+        "data": {
+          "username": "Email",
+          "password": "Password"
+        }
+      },
+      "manual": {
+        "title": "Enter encryption key",
+        "description": "Enter the key ID (2 hex characters) and the encryption key (32 hex characters) for {name}.",
+        "data": {
+          "key_id": "Key ID",
+          "encryption_key": "Encryption key"
+        }
+      }
+    },
+    "error": {
+      "auth_failed": "Sign-in to the SwitchBot account failed. Check email and password.",
+      "account_cannot_connect": "Could not reach the SwitchBot cloud.",
+      "key_not_found": "The SwitchBot account returned no key for this curtain. Is it added to this account?",
+      "invalid_key_id": "The key ID must be exactly 2 hex characters.",
+      "invalid_key_format": "The key must be exactly 32 hex characters.",
+      "device_not_reachable": "The curtain could not be reached via Bluetooth. Move it closer to an adapter or Bluetooth proxy and try again.",
+      "key_rejected": "The curtain rejected this encryption key.",
+      "unknown": "Unexpected error, see the log."
+    },
+    "abort": {
+      "already_configured": "This curtain is already configured.",
+      "no_devices_found": "No Curtain Track 4 found via Bluetooth.",
+      "not_supported": "This SwitchBot device is not a Curtain Track 4.",
+      "reauth_successful": "The new key works.",
+      "reconfigure_successful": "The new key works."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Curtain options",
+        "data": {
+          "reverse_direction": "Reverse direction",
+          "end_tolerance": "End position tolerance"
+        },
+        "data_description": {
+          "reverse_direction": "Enable if Home Assistant shows open as closed and vice versa.",
+          "end_tolerance": "The curtain counts as closed when it is at most this far from the closed end position."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "device_not_found": {
+      "message": "Curtain {address} not found via Bluetooth yet."
+    },
+    "invalid_key_stored": {
+      "message": "The stored encryption key is invalid."
+    },
+    "command_failed": {
+      "message": "Command to the curtain failed: {error}"
+    },
+    "command_not_confirmed": {
+      "message": "The curtain did not confirm the command."
+    }
+  }
+}

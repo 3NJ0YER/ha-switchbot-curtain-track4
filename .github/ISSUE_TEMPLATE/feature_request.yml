@@ -1,0 +1,14 @@
+name: Feature request / Wunsch
+description: Suggest an improvement / Verbesserung vorschlagen
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: request
+    attributes:
+      label: What would you like? / Was wünschst du dir?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context / Hintergrund
