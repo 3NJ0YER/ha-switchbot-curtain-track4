@@ -65,7 +65,19 @@ Umstieg von einer eigenen YAML-Lösung: den alten `cover:`-Eintrag und den alten
 - Die SwitchBot-Kontoanmeldung nutzt dieselbe inoffizielle Schnittstelle wie die offizielle HA-Integration für Schlösser; wenn SwitchBot sie ändert, bleibt die manuelle Eingabe.
 - Sobald die offizielle SwitchBot-Integration das Modell unterstützt, sollte man dorthin wechseln.
 
-Kein offizielles Produkt von SwitchBot / Wonderlabs. „SwitchBot“ ist eine Marke ihres Inhabers.
+### Sicherheit und Haftung
+
+- Nutzung auf eigene Gefahr; es gilt der Gewährleistungs- und Haftungsausschluss der [MIT-Lizenz](LICENSE).
+- Bluetooth-Befehle können ausbleiben oder zu spät ankommen, und die angezeigte Position kann von der echten abweichen. **Verlass dich nicht allein auf diese Integration**, wenn ein Vorhang Fluchtwege, Türen, Fenster oder andere sicherheitsrelevante Dinge freigeben oder verdecken soll. Plane in solchen Automationen eine Rückfallebene ein (z. B. Position prüfen, Zeitlimit, Benachrichtigung).
+- Ein fahrender Vorhang kann Gegenstände, Kinder oder Haustiere einklemmen oder mitziehen. Die Hinweise des Herstellers zum Gerät gelten unverändert.
+
+### SwitchBot-Konto und inoffizielle Schnittstelle
+
+- Der Schlüsselabruf über das SwitchBot-Konto nutzt eine **nicht öffentlich dokumentierte Schnittstelle** von SwitchBot (dieselbe wie PySwitchbot und die offizielle Home-Assistant-Integration für SwitchBot-Schlösser). Ob das mit den Nutzungsbedingungen von SwitchBot vereinbar ist, liegt in deiner Verantwortung; SwitchBot kann die Schnittstelle jederzeit ändern oder sperren.
+- Benutze nur dein eigenes Konto und deine eigenen Geräte. E-Mail und Passwort werden nur für diesen einen Abruf an SwitchBot gesendet und nicht gespeichert.
+- Wer die Cloud ganz meiden will, wählt die **manuelle Eingabe** von Schlüssel-ID und Schlüssel. Im Betrieb spricht die Integration ohnehin nur lokal per Bluetooth mit dem Vorhang.
+
+Kein offizielles Produkt von SwitchBot / Wonderlabs, nicht von ihnen geprüft oder unterstützt. „SwitchBot“ ist eine Marke ihres Inhabers und wird hier nur genannt, um die Kompatibilität zu beschreiben.
 
 ---
 
@@ -125,7 +137,19 @@ Options (direction, end tolerance): **Devices & services → SwitchBot Curtain T
 - Account login uses the same unofficial endpoint as the official HA integration for locks; if SwitchBot changes it, manual entry still works.
 - Once the official SwitchBot integration supports this model, prefer that one.
 
-Not affiliated with SwitchBot / Wonderlabs. "SwitchBot" is a trademark of its owner.
+### Safety and liability
+
+- Use at your own risk; the warranty and liability disclaimer of the [MIT license](LICENSE) applies.
+- Bluetooth commands can be lost or delayed, and the reported position can differ from the real one. **Do not rely on this integration alone** when a curtain must clear or cover escape routes, doors, windows or anything else safety-relevant. Add a fallback to such automations (e.g. check the position, use a timeout, send a notification).
+- A moving curtain can trap or drag objects, children or pets. The manufacturer's safety instructions still apply.
+
+### SwitchBot account and unofficial API
+
+- Retrieving the key with your SwitchBot account uses an **undocumented SwitchBot API** (the same one used by PySwitchbot and Home Assistant's official integration for SwitchBot locks). Whether this complies with SwitchBot's terms of service is your responsibility; SwitchBot may change or block it at any time.
+- Only use your own account and your own devices. Email and password are sent to SwitchBot for this one request only and are not stored.
+- To avoid the cloud entirely, choose **manual entry** of key ID and key. During operation the integration only talks to the curtain locally via Bluetooth.
+
+Not affiliated with, endorsed or supported by SwitchBot / Wonderlabs. "SwitchBot" is a trademark of its owner and is used only to describe compatibility.
 
 ### Protocol notes
 
